@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoCal Radio Solutions | Communications Hub</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #050810;
+            --accent: #38bdf8;
+            --discord: #5865F2;
+            --glass: rgba(15, 23, 42, 0.6);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Background Effect */
+        .blob-bg {
+            position: fixed;
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(5, 8, 16, 0.8);
+        }
+
+        .logo { 
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800; 
+            font-size: 1.4rem; 
+            letter-spacing: 1px; 
+        }
+
+        .logo i {
+            color: var(--accent);
+            font-size: 1.6rem;
+            filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.6));
+        }
+
+        .logo span { color: var(--accent); }
+
+        .btn-nav {
+            background: var(--discord);
+            padding: 10px 22px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        header {
+            text-align: center;
+            padding: 100px 10%;
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            border-radius: 100px;
+            font-size: 0.8rem;
+            margin-bottom: 25px;
+        }
+
+        h1 { font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1.1; margin: 0; font-weight: 800; }
+
+        header p { 
+            color: #94a3b8; 
+            font-size: 1.2rem; 
+            margin: 30px auto; 
+            max-width: 700px; 
+            line-height: 1.6;
+        }
+
+        .hero-btns { display: flex; gap: 15px; justify-content: center; }
+
+        .btn-primary { 
+            background: white; color: black; padding: 16px 32px; 
+            border-radius: 12px; text-decoration: none; font-weight: 700; 
+            transition: 0.3s;
+        }
+
+        .btn-secondary { 
+            background: rgba(255,255,255,0.05); color: white; padding: 16px 32px; 
+            border-radius: 12px; text-decoration: none; border: 1px solid var(--border);
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(255,255,255,0.1); }
+
+        /* Hardware Grid */
+        .section-title { text-align: center; font-size: 2.2rem; margin-top: 80px; font-weight: 800; }
+        
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 25px; 
+            padding: 40px 8%; 
+        }
+
+        .card { 
+            padding: 40px; 
+            border-radius: 24px; 
+            background: var(--glass);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            transition: 0.4s;
+        }
+
+        .card:hover { border-color: var(--accent); transform: translateY(-5px); }
+        .brand { font-size: 1.4rem; font-weight: 800; margin-bottom: 15px; color: var(--accent); }
+
+        /* FAQ & Rules */
+        .info-container { max-width: 800px; margin: 0 auto; padding: 40px 8%; }
+
+        .rule-item {
+            display: flex; gap: 20px; margin-bottom: 20px;
+            padding: 20px; border-radius: 15px; background: rgba(255,255,255,0.02);
+        }
+
+        .rule-num { color: var(--accent); font-weight: 800; }
+
+        details { 
+            background: var(--glass); border: 1px solid var(--border);
+            margin-bottom: 10px; border-radius: 12px; padding: 15px;
+        }
+
+        summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+        summary::after { content: '+'; color: var(--accent); }
+
+        footer { text-align: center; padding: 60px; color: #475569; font-size: 0.9rem; border-top: 1px solid var(--border); }
+        
+        @media (max-width: 768px) {
+            .hero-btns { flex-direction: column; }
+            h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blob-bg"></div>
+
+    <nav>
+        <div class="logo">
+            <i class="fas fa-broadcast-tower"></i> SOCAL <span>RADIO</span>
+        </div>
+        <div class="nav-links">
+            <a href="https://discord.gg/GfRpyMyuwZ" class="btn-nav">Join Discord</a>
+        </div>
+    </nav>
+
+    <header>
+        <div class="pill">Official SoCal Radio Solutions</div>
+        <h1>Multi-Platform Radio Support</h1>
+        <p>Specializing in Motorola, Kenwood, and LMR hardware. We provide the technical expertise to keep your communications crystal clear across Southern California.</p>
+        <div class="hero-btns">
+            <a href="https://discord.gg/GfRpyMyuwZ" class="btn-primary">Connect on Discord</a>
+            <a href="#hardware" class="btn-secondary">Supported Hardware</a>
+        </div>
+    </header>
+
+    <section id="hardware">
+        <h2 class="section-title">Expertise</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="brand"><i class="fas fa-microchip"></i> MOTOROLA</div>
+                <p>Advanced support for APX, XTS, and MOTOTRBO. We assist with codeplug design and fleet frequency management.</p>
+            </div>
+            <div class="card">
+                <div class="brand"><i class="fas fa-wave-square"></i> KENWOOD</div>
+                <p>NEXEDGE and TK-series specialists. Professional digital and analog configurations for all LMR use cases.</p>
+            </div>
+            <div class="card">
+                <div class="brand"><i class="fas fa-network-wired"></i> MESH & LMR</div>
+                <p>Regional interoperability solutions including AREDN mesh deployments and frequency coordination.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-container">
+        <h2 class="section-title">Community Rules</h2>
+        <div class="rule-item">
+            <span class="rule-num">01</span>
+            <p><strong>Technical Integrity:</strong> We focus on proper RF engineering and legal operation guidelines.</p>
+        </div>
+        <div class="rule-item">
+            <span class="rule-num">02</span>
+            <p><strong>Professionalism:</strong> Support for all users, from hobbyists to professionals, is provided with respect.</p>
+        </div>
+
+        <h2 class="section-title">FAQ</h2>
+        <details>
+            <summary>Do I need special software for my radio?</summary>
+            <p style="color: #94a3b8; padding-top: 10px;">Most Motorola and Kenwood radios require specific CPS (Customer Programming Software). We can help you identify what you need.</p>
+        </details>
+        <details>
+            <summary>How do I get technical help?</summary>
+            <p style="color: #94a3b8; padding-top: 10px;">Join our Discord via the link above and post your equipment model in the designated support channels.</p>
+        </details>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 SoCal Radio Solutions. Powered by the Radio Community.</p>
+    </footer>
+
+</body>
+</html>
